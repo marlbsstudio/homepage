@@ -1,51 +1,50 @@
-# MARLBS — Mustafa Kapadiya portfolio
+# MARLBS — Articulation with logic
 
-Articulation with logic. A Next.js site for Mustafa Kapadiya, Senior UI/UX Product Designer, Dubai.
+The cinematic portfolio of Mustafa Kapadiya, Senior UI/UX Product Designer, Dubai.
+Five chapters — Craft, System, Luxury, Work, Now — told through one 3D dot field, a generative soundtrack, and a live AI assistant.
 
 ## Run locally
 
 ```bash
 npm install
+cp .env.example .env.local   # then paste your ANTHROPIC_API_KEY (optional)
 npm run dev
 ```
 
 Open http://localhost:3000
 
+## Deploy (Vercel)
+
+1. Replace the contents of your existing repo with this folder (keep your `.git` folder), commit and push.
+2. In Vercel → Project → Settings → Environment Variables, add:
+   - `ANTHROPIC_API_KEY` — turns on live answers in “Ask MARLBS”. Create it at https://console.anthropic.com. It is a pay-as-you-go API account, separate from any Claude chat subscription.
+   - optional `MARLBS_AI_MODEL` — choose the model (default `claude-haiku-4-5`, fast and low-cost).
+   - optional `NEXT_PUBLIC_SITE_URL` — your custom domain, for link previews.
+3. Redeploy.
+
+Without the key the site still works: the assistant shows **Demo answers** (scripted). With the key it shows **Live AI**.
+
 ## Where things live
 
 | File | What it holds |
 | --- | --- |
-| `app/portfolio-markup.ts` | All page content and structure (journey chapters, about, now, experience, contact, footer) |
-| `app/portfolio.css` | All styles. Colours and fonts are the variables at the top |
-| `public/portfolio.js` | Behaviour: horizontal journey reel (rail, travelling full stop, line reveals), menu, case list, toolbox, Let's talk form |
-| `app/layout.tsx` | Fonts (Geist, Geist Mono, Antonio), page title, description, social preview |
-| `public/mustafa-kapadiya.webp` | Portrait |
-| `public/favicon.svg` | Browser tab icon |
+| `app/markup.ts` | All page text and structure (chapters, rooms, contact) |
+| `app/globals.css` | All styles. Colours are the variables at the top (`--yellow`, `--blue`, `--coral`, `--mint`, `--lilac`) |
+| `public/marlbs.js` | Behaviour: chapters and transitions, the 3D dot field, soundtrack, design-system playground, luxury rooms, assistant |
+| `app/api/ask/route.ts` | The AI assistant endpoint. Its knowledge is the `BRIEF` text at the top — edit it to update answers |
+| `app/layout.tsx` | Page title, description, social preview |
+| `public/fonts/` | Self-hosted Montserrat and IBM Plex Sans Arabic |
+| `public/og.png` | Link-preview image |
+| `public/work/` | Project images kept for the upcoming case studies |
 
-Case studies, lead-journey moments and toolbox items are the `CASES`, `STAGES` and `TB` lists in `public/portfolio.js`.
+### Common edits
 
-## Deploy
+- **Add or change projects** — the `WORK` list in `public/marlbs.js` (`ch: 1` Craft, `2` System, `3` Luxury).
+- **Assistant knowledge** — the `BRIEF` in `app/api/ask/route.ts`. Also update the scripted fallback (`const K=[` in `public/marlbs.js`) if you want demo answers to match.
+- **Soundtrack** — `PROG` (chords), `SECTION` (how full the track is per chapter) and the tempo `104` in `public/marlbs.js`.
 
-Push to GitHub and import the repo in Vercel (or redeploy if it's already connected). No settings needed.
+## The assistant endpoint
 
-If you use a custom domain, add an environment variable `NEXT_PUBLIC_SITE_URL` with the full address (for example `https://marlbs.com`) so LinkedIn and WhatsApp previews use the right image link.
-
-## Journey reel
-
-The opening section is a horizontal reel driven by vertical scroll: one chapter per screen and one chapter per
-scroll gesture (wheel, trackpad, swipe or arrow keys). The strip glides on a soft spring, the chapter you leave
-turns to sand before the next slides in, a lens turns headings to outline under the cursor, and a slow
-black-and-white star field drifts behind everything. The red rail at the bottom shows the journey and jumps to
-a chapter on click.
-
-- Chapters: inside `#htrack` in `app/portfolio-markup.ts` (each `.hpanel` is one screen; `data-label` names its rail stop).
-- Styles: the "JOURNEY REEL" block near the end of `app/portfolio.css`.
-- Behaviour: the "JOURNEY REEL" block in `public/portfolio.js`.
-- Everything sits on one content column, max 1180px wide (`--gutter`); MARLBS in the hero and the footer share the same size.
-- Reduced-motion users get the same chapters without the sand, streaks or lens.
-
-## Colours and fonts
-
-Background `--night` (#0C0C0B) and ink `--fg` (#E7E7E5). Motion and effects are black and white; the red
-`--accent` (#FF3B1D) is kept for content markers and calls to action.
-Geist and Geist Mono come from the `geist` package, so they ship with the site.
+- `GET /api/ask` → `{ live: true | false }` (whether the key is set)
+- `POST /api/ask` with `{ messages: [{ role, content }] }` → streamed plain text
+- Runs only on the server; the key never reaches the browser. Answers are limited to the facts in `BRIEF`, capped at 12 questions per minute per visitor.

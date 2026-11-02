@@ -1,13 +1,11 @@
 import Script from "next/script";
-import { markup } from "./portfolio-markup";
-import "./portfolio.css";
+import { markup } from "./markup";
 
 export default function Home() {
   return (
     <>
       <div className="mk-root" dangerouslySetInnerHTML={{ __html: markup }} />
-      <Script src="/portfolio.js" strategy="afterInteractive" />
-      <Script src="/work-reel.js" strategy="afterInteractive" />
+      <Script src="/marlbs.js" strategy="afterInteractive" />
     </>
   );
 }

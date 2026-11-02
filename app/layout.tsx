@@ -1,60 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Antonio } from "next/font/google";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
-// Tall condensed face for the case-study titles.
-const antonio = Antonio({
-  variable: "--font-antonio",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
-
-// Geist (sans + mono) ships with the site via the `geist` package: the clean grotesk
-// behind graysunderland.com, used for the journey reel and the display type.
-
-const title = "MARLBS · Mustafa Kapadiya, Senior UI/UX Product Designer, Dubai";
+const title = "MARLBS — Articulation with logic";
 const description =
-  "Mustafa Kapadiya, Senior UI/UX Product Designer in Dubai. From Pune to Dubai: craft, enterprise products, government design systems and service journeys, and now AI and HubSpot. Articulation with logic.";
+  "MARLBS — the design practice of Mustafa Kapadiya, Senior UI/UX Product Designer in Dubai. A cinematic story from print craft to the UAE Government Design System 2.0 to luxury real estate, now designing with AI.";
 
-// Absolute base for social preview images. On Vercel this is picked up automatically;
+// Absolute base for social previews. On Vercel this is picked up automatically;
 // set NEXT_PUBLIC_SITE_URL (e.g. https://marlbs.com) if you use a custom domain.
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
   icons: { icon: "/favicon.svg" },
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    images: [{ url: "/mustafa-kapadiya.webp", alt: "Mustafa Kapadiya" }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: ["/mustafa-kapadiya.webp"] },
+  openGraph: { title, description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "MARLBS" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0C0C0B",
+  themeColor: "#111114",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${antonio.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>{children}</body>
     </html>
   );
