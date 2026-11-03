@@ -1,7 +1,7 @@
 # MARLBS — Articulation with logic
 
 The cinematic portfolio of Mustafa Kapadiya, Senior UI/UX Product Designer, Dubai.
-Five chapters — Craft, System, Luxury, Work, Now — told through one 3D dot field, a generative soundtrack, and a live AI assistant.
+A single scrolling page in flat, solid colour blocks: a hero kit of design props you can throw around, then five chapters — Craft, System, Luxury, Work, Ask — each with its own hands-on prop, a generative soundtrack, and an AI assistant.
 
 ## Run locally
 
@@ -28,18 +28,21 @@ Without the key the site still works: the assistant shows **Demo answers** (scri
 
 | File | What it holds |
 | --- | --- |
-| `app/markup.ts` | All page text and structure (chapters, rooms, contact) |
-| `app/globals.css` | All styles. Colours are the variables at the top (`--yellow`, `--blue`, `--coral`, `--mint`, `--lilac`) |
-| `public/marlbs.js` | Behaviour: chapters and transitions, the 3D dot field, soundtrack, design-system playground, luxury rooms, assistant |
+| `design/markup.html` | All page text and structure. After editing, run `node design/build-markup.mjs` to regenerate `app/markup.ts` |
+| `app/markup.ts` | Generated from `design/markup.html` — don't edit by hand |
+| `app/globals.css` | All styles. Colours are the variables at the top (`--lime`, `--blue`, `--coral`, `--lilac`, `--ink`, `--paper`) |
+| `public/marlbs.js` | Behaviour: hero physics kit (`ITEMS` list), print-register prop, system playground, luxury card deck, work list, assistant, soundtrack |
+| `public/vendor/matter.min.js` | Matter.js physics engine for the hero kit |
 | `app/api/ask/route.ts` | The AI assistant endpoint. Its knowledge is the `BRIEF` text at the top — edit it to update answers |
 | `app/layout.tsx` | Page title, description, social preview |
-| `public/fonts/` | Self-hosted Montserrat and IBM Plex Sans Arabic |
+| `public/fonts/` | Self-hosted Archivo (variable width + weight), JetBrains Mono, IBM Plex Sans Arabic |
 | `public/og.png` | Link-preview image |
 | `public/work/` | Project images kept for the upcoming case studies |
 
 ### Common edits
 
 - **Add or change projects** — the `WORK` list in `public/marlbs.js` (`ch: 1` Craft, `2` System, `3` Luxury).
+- **Hero props** — the `ITEMS` list in `public/marlbs.js`: `[type, label, background, text colour, width]`, types `pill`, `circ`, `key`, `tgl`, `star`, `arrow`.
 - **Assistant knowledge** — the `BRIEF` in `app/api/ask/route.ts`. Also update the scripted fallback (`const K=[` in `public/marlbs.js`) if you want demo answers to match.
 - **Soundtrack** — `PROG` (chords), `SECTION` (how full the track is per chapter) and the tempo `104` in `public/marlbs.js`.
 
