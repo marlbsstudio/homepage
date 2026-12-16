@@ -1,6 +1,6 @@
 /* MARLBS — Articulation with logic.
    Behaviour: the hero's physics kit, print-register prop, system playground, luxury card deck,
-   work list (the WORK array), Ask MARLBS assistant (scripted answers: const K=[ ), and the soundtrack. */
+   work list (the WORK array) and the soundtrack. */
 function boot(){
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(pointer:fine)').matches;
@@ -306,9 +306,9 @@ const WORK=[
  {ch:2,t:'Payment rule engine',c:'T-Mobile · via Tech Mahindra',y:'2016',b:['Rule-engine design for payment workflows, following SAP Fiori principles.']},
  {ch:2,t:'Finance automation with chatbot',c:'EY · via Tech Mahindra',y:'2016',b:['Chatbot-assisted service workflows built around intents and hand-offs.']},
  {ch:2,t:'Agent analytics & financial flows',c:'PHP Agency Inc. · USA',y:'2021',b:['Policy purchase, onboarding and client lifecycle journeys.','Dashboards for commissions, earnings and agent performance.']},
- {ch:2,t:'UAE Government Design System 2.0',c:'TDRA · via Conceptualize',y:'2023',b:['Federal design system for adoption across UAE government entities.','Foundations, components, patterns and accessibility guidelines.','Designed and launched designsystem.gov.ae.']},
+ {ch:2,cs:'/work/uae-design-system',t:'UAE Government Design System 2.0',c:'TDRA · via Conceptualize',y:'2023',b:['Federal design system for adoption across UAE government entities.','Foundations, components, patterns and accessibility guidelines.','Designed and launched designsystem.gov.ae.']},
  {ch:2,t:'Traffic control CRM portal',c:'Abu Dhabi Mobility · via Conceptualize',y:'2023',b:['Control-room portal inside the TAMM ecosystem.','Dashboards, live map, alarms and equipment health in one workspace.']},
- {ch:2,t:'MOHRE service platforms',c:'Ministry of Human Resources & Emiratisation',y:'2024',b:['Led UX/UI for web and mobile service journeys.','Submission, approval and status-tracking flows aligned with compliance.']},
+ {ch:2,cs:'/work/mohre',t:'MOHRE customer app',c:'Ministry of Human Resources & Emiratisation',y:'2024',b:['Adapted DLS 2.0 into MOHRE’s customer-facing web and mobile app.','Service catalogue, establishment registration, payments and live status.']},
  {ch:3,t:'Website management',c:'Dubai Sotheby’s International Realty',y:'2025',b:['Managing the brand’s website: page design, listing and content updates, and ongoing UX improvements.','Keeping every page as considered as the homes it presents.']},
  {ch:3,t:'Marketing campaigns',c:'Dubai Sotheby’s International Realty',y:'2025',b:['Campaign design for property launches and brand moments: landing pages, digital assets and social creative.','One consistent luxury look across every channel.']},
  {ch:3,t:'Luxury EDM system',c:'Dubai Sotheby’s International Realty',y:'2025',b:['Email newsletters and campaigns designed and built in HubSpot.','A reusable module set so every send stays on-brand.']},
@@ -317,68 +317,11 @@ const WORK=[
 ];
 $('#wgroups').innerHTML=GROUPS.map(([ch,name,sub,hc,hf])=>`<section class="wg" style="--hc:${hc}"><div class="wg-h"><b><i style="background:${hc}"></i><span>0${ch} ${name}</span></b><span class="m mu">${sub}</span></div>
 <ul class="wl">${WORK.map((w,i)=>w.ch!==ch?'':`<li class="wr" style="--hf:${hf}"><button aria-expanded="false" aria-controls="wb${i}" ${fine?'data-cur="Open"':''}><span class="t">${esc(w.t)}</span><span class="c">${esc(w.c)}</span><span class="y m">${w.y}</span><span class="pl" aria-hidden="true"></span></button>
-<div class="body" id="wb${i}"><div><div class="inner"><ul>${w.b.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="soon"><span class="tagsoon m">Case study soon</span><a class="m" style="text-decoration:underline;text-underline-offset:4px" href="mailto:${EMAIL}?subject=${encodeURIComponent('Walkthrough: '+w.t)}">Request a walkthrough</a></div></div></div></div></li>`).join('')}</ul></section>`).join('');
+<div class="body" id="wb${i}"><div><div class="inner"><ul>${w.b.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="soon">${w.cs?`<a class="tagsoon m" href="${w.cs}" style="background:var(--blue);color:#fff">Read the case study →</a>`:`<span class="tagsoon m">Case study soon</span><a class="m" style="text-decoration:underline;text-underline-offset:4px" href="mailto:${EMAIL}?subject=${encodeURIComponent('Walkthrough: '+w.t)}">Request a walkthrough</a>`}</div></div></div></div></li>`).join('')}</ul></section>`).join('');
 $('#wgroups').addEventListener('click',e=>{const b=e.target.closest('.wr>button');if(!b)return;const li=b.parentElement,o=!li.classList.contains('open');$$('.wr').forEach(r=>{r.classList.remove('open');r.firstElementChild.setAttribute('aria-expanded','false');});li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);pluck(o?69:62,.5,true);});
 
 /* =================== CONTACT =================== */
 $('#mail').onclick=async()=>{const c=$('#copied');try{await navigator.clipboard.writeText(EMAIL);c.textContent='Copied to clipboard';}catch(e){location.href='mailto:'+EMAIL;}setTimeout(()=>c.textContent='',2000);};
-
-/* =================== 05 NOW — Ask MARLBS =================== */
-const IDS=['hero','craft','system','luxury','work','contact'];
-const go=n=>goTo(IDS[n]||'hero'), toContact=()=>goTo('contact');
-let busyAI=false;
-// assistant: a scripted guide that only knows MARLBS. With ANTHROPIC_API_KEY set on the server, live answers take over.
-const K=[
- {re:/marlbs|studio|name|brand/i,a:'MARLBS is the design practice of Mustafa Kapadiya, a Senior UI/UX Product Designer in Dubai. Its idea: articulation with logic — making complex things feel simple.',act:[['Back to the top',()=>go(0)]]},
- {re:/\b(who|about|mustafa|yourself|intro)\b/i,a:'Mustafa has designed for fifteen years: print in Pune, enterprise UX at Tech Mahindra, the UAE Government Design System 2.0, and now luxury real estate at Dubai Sotheby’s International Realty.',act:[['Chapter 01 — Craft',()=>go(1)],['Selected work',()=>go(4)]]},
- {re:/graphic|print|pune|craft|typograph|affinity|dct|health/i,a:'It started in 2011 in Pune — four years in creative at AffinityX, then leading design and managing healthcare products at DCT. Grids, type and production craft still shape every screen.',act:[['Revisit Craft',()=>go(1)]],th:'craft'},
- {re:/gov|tdra|design system|uae|mohre|accessib|rtl|arabic|enterprise|at&t|t-mobile|\bey\b/i,a:'Enterprise UX for AT&T, T-Mobile and EY, then the UAE Government Design System 2.0 with TDRA — foundations, components, accessibility and designsystem.gov.ae — and MOHRE’s service journeys in Dubai.',act:[['Revisit System',()=>go(2)]],th:'system'},
- {re:/luxury|sotheby|real estate|property|edm|hubspot|salesforce|uhnw|agent|website|campaign|marketing/i,a:'At Dubai Sotheby’s International Realty he manages the website, designs marketing campaigns and luxury EDMs, and designs the Salesforce Agent App for UHNW portfolios plus the HubSpot lead journeys around it — AI suggests, a person decides.',act:[['Revisit Luxury',()=>go(3)]],th:'lux'},
- {re:/\bai\b|claude|process|how do you work|approach|tools?\b|figma/i,a:'Claude is a design partner, not a shortcut: research synthesis, UX writing and edge cases, prototypes in real code, and design QA. Day to day: Figma, Framer, Salesforce, HubSpot, HTML and CSS.'},
- {re:/work|project|portfolio|case/i,a:'Twelve projects across four eras, from the UAE Government Design System to the Sotheby’s Agent App. Full case studies are on their way.',act:[['Open the work',()=>go(4)]]},
- {re:/hire|contact|email|available|freelance|job|role|talk|phone/i,a:'Open to select collaborations. Email mhkapadiya@gmail.com or call +971 50 757 2153.',act:[['Contact',()=>toContact()]]},
- {re:/^(hi|hello|hey|salam|marhaba)/i,a:'Hello. Ask me about the craft, the systems, the luxury chapter, or how MARLBS designs with AI.'}
-];
-
-const CHIPS=['What is MARLBS?','Who is Mustafa?','The Government Design System','Luxury at Sotheby’s','How do you use AI?'];
-const ans=$('#ans');
-function addActs(acts){if(!acts||!acts.length)return;const d=document.createElement('div');d.className='acts';acts.forEach(([l,f])=>{const b=document.createElement('button');b.className='pill';b.textContent=l;b.onclick=f;d.appendChild(b);});ans.appendChild(d);}
-function ask(q){if(!q.trim())return;if(busyAI){setTimeout(()=>ask(q),250);return;}if(liveAI){askLive(q.trim());return;}askScripted(q);}
-function askScripted(q){
-  const k=K.find(x=>x.re.test(q))||{a:'I only know MARLBS. Try asking about the craft chapter, the UAE Government Design System, the luxury work at Sotheby’s, or how AI fits in.'};
-  busyAI=true; arp([67,71,74],.08,.4);
-  ans.innerHTML=`<span class="q m">${esc(q)}</span><span class="tx"></span>`; const tx=$('.tx',ans), words=k.a.split(/(\s+)/); let i=0;
-  const step=()=>{i++;tx.innerHTML=esc(words.slice(0,i).join(''))+'<span class="caret"></span>';if(i<words.length)setTimeout(step,reduce?0:22+rnd()*26);
-    else{tx.textContent=k.a;busyAI=false;addActs(k.act&&k.act.map(([l,f])=>[l+' →',f]));}};
-  setTimeout(step,reduce?0:380);}
-let liveAI=false; const turns=[];
-function setMode(){$('#aiMode').textContent=liveAI?'Live AI':'Demo answers';$('#aiMode').classList.toggle('live',liveAI);}
-if(location.protocol.startsWith('http'))fetch('/api/ask',{method:'GET',cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{liveAI=!!(j&&j.live);setMode();}).catch(()=>{});
-const TAG=/\[\[(go|form):([a-z0-9]+)\]\]/gi, cleanAI=s=>s.replace(TAG,'').replace(/\[\[[^\]]*$/,'').trim();
-const CHAP=['','Craft','System','Luxury','Work','Contact'];
-async function askLive(q){
-  turns.push({role:'user',content:q}); while(turns.length>10)turns.shift(); while(turns.length&&turns[0].role!=='user')turns.shift();
-  ans.innerHTML=`<span class="q m">${esc(q)}</span><span class="tx">Thinking…</span>`; const tx=$('.tx',ans);
-  busyAI=true; arp([67,71,74],.08,.4); let text='';
-  try{
-    const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:turns})});
-    if(!res.ok||!res.body)throw new Error('http '+res.status);
-    const rd=res.body.getReader(), dec=new TextDecoder();
-    for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});tx.textContent=cleanAI(text)||'Thinking…';}
-    if(!cleanAI(text))throw new Error('empty');
-    turns.push({role:'assistant',content:text}); tx.textContent=cleanAI(text);
-    const acts=[];let m;TAG.lastIndex=0;
-    while((m=TAG.exec(text))){if(m[1].toLowerCase()==='go'){const n=+m[2];if(n>=1&&n<=5)acts.push([n===5?'Contact →':`0${n} ${CHAP[n]} →`,()=>n===5?toContact():go(n)]);}}
-    addActs(acts);
-  }catch(e){
-    turns.pop(); busyAI=false;
-    if(!text){liveAI=false;setMode();askScripted(q);return;}
-    tx.textContent=cleanAI(text)+' …';
-  }finally{busyAI=false;}
-}
-$('#askF').addEventListener('submit',e=>{e.preventDefault();const v=$('#askI').value;$('#askI').value='';ask(v);});
-$('#chips').innerHTML=CHIPS.map(c=>`<button class="pill" type="button">${c}</button>`).join('');
-$$('#chips .pill').forEach(c=>c.onclick=()=>ask(c.textContent));
 
 /* =================== RESIZE =================== */
 let rT=0, lastW=W;
